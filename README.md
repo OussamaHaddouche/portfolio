@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Oussama Haddouche's portfolio
 
-## Getting Started
+This is my portfolio website, i decided to build it with nextjs, ill go with ssg since its mostyl static content, i plan on using a small api to handle ai prompts while keeping it centered on questions about my career and skills
 
-First, run the development server:
+I decide to structure it like a ai chat app, where basically the user will prompt to ask questions about me, if they are in a hurry, they can see a simple version of my profile
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The home page is the chat, you ask something and the answer comes with my projects, my experience or my skills depending on the question. recruiters can also paste a job description and see how well i fit. the quick version is its own page so google can read it, and the cv and contact are always in the header
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+For now i'm only doing the ui, the answers come from a fake api until i plug a real model
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+I need to think of a good color palette, and setup my design tokens for typography, spacings, shadows etc..
 
-## Learn More
+I need to think of my component structure and 
 
-To learn more about Next.js, take a look at the following resources:
+I went with neutral greys and an indigo accent, light and dark theme, Space Grotesk for titles and Inter for text. all the tokens are in `styles/theme.css` so i don't have colors all over the place. my cv content lives in `content/profile.json`, both the chat and the quick view read from it
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Libs: 
+- shadcn: great lib to have ready to use accessible and good looking ui elements
+- generative-loaders: i like this, i migh use some of their components to have cool looking loading ui
+- ai elements + ai sdk: chat components on top of shadcn, and the streaming part, so switching to a real model later is easy
+- next-themes, zod, lucide for the theme, validating my profile and icons
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Progress is tracked in the [changelog](CHANGELOG.md)
 
-## Deploy on Vercel
+## Other ressources
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- https://toggles.dev/: great theme toggle buttons

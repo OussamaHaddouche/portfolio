@@ -1,0 +1,83 @@
+{
+  "name": "Oussama Haddouche",
+  "role": "[Your role]",
+  "location": "[City, Country]",
+  "email": "[you@email.com]",
+  "linkedin": "[linkedin.com/in/you]",
+  "github": "[github.com/you]",
+  "availability": "Open to work · [from date]",
+  "summary": "[Two lines on what you do and the value you bring]",
+  "lookingFor": "[type of role]",
+  "skills": [
+    {
+      "group": "Frontend",
+      "items": ["React", "TypeScript", "Next.js", "Tailwind"]
+    },
+    {
+      "group": "Backend",
+      "items": ["Node.js", "PostgreSQL", "REST APIs"]
+    },
+    {
+      "group": "Tools",
+      "items": ["Git", "Docker", "Figma"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "[Project one]",
+      "desc": "[What it does, who it is for, and the part you built]",
+      "story": "[The problem, what you built, one decision you're proud of, and the result]",
+      "tags": ["React", "TypeScript"],
+      "demo": "",
+      "code": "",
+      "image": ""
+    },
+    {
+      "name": "[Project two]",
+      "desc": "[What it does, who it is for, and the part you built]",
+      "story": "[...]",
+      "tags": ["Node.js", "PostgreSQL"],
+      "demo": "",
+      "code": "",
+      "image": ""
+    },
+    {
+      "name": "[Project three]",
+      "desc": "[What it does, who it is for, and the part you built]",
+      "story": "[...]",
+      "tags": ["Next.js", "Docker"],
+      "demo": "",
+      "code": "",
+      "image": ""
+    }
+  ],
+  "experience": [
+    {
+      "when": "[2024 — now]",
+      "title": "[Job title]",
+      "org": "[Company]",
+      "line": "[One line on your impact, with a number if you have one]",
+      "story": "[...]"
+    },
+    {
+      "when": "[2022 — 2024]",
+      "title": "[Job title]",
+      "org": "[Company]",
+      "line": "[...]",
+      "story": "[...]"
+    },
+    {
+      "when": "[2019 — 2022]",
+      "title": "[Degree or first role]",
+      "org": "[School or company]",
+      "line": "[What you focused on]",
+      "story": "[...]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "[A question recruiters often ask, e.g. salary expectations or remote work]",
+      "a": "[Your answer, in your words]"
+    }
+  ]
+}
