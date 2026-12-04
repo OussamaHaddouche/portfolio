@@ -8,6 +8,8 @@ The home page is the chat, you ask something and the answer comes with my projec
 
 For now i'm only doing the ui, the answers come from a fake api until i plug a real model
 
+Progress is tracked in the [changelog](CHANGELOG.md)
+
 ## Setup
 
 I need to think of a good color palette, and setup my design tokens for typography, spacings, shadows etc..
@@ -21,8 +23,6 @@ I went with neutral greys and an indigo accent, light and dark theme, Space Grot
 - generative-loaders: i like this, i migh use some of their components to have cool looking loading ui
 - ai elements + ai sdk: chat components on top of shadcn, and the streaming part, so switching to a real model later is easy
 - next-themes, zod, lucide for the theme, validating my profile and icons
-
-Progress is tracked in the [changelog](CHANGELOG.md)
 
 ## Other ressources
 
