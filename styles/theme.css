@@ -1,0 +1,193 @@
+/*
+ * Design tokens. The only place colours, fonts, radii and type sizes are defined.
+ * 1. :root / .dark  raw values (light / dark)
+ * 2. @theme inline  maps them to Tailwind utilities (bg-background, text-brand-text...)
+ * 3. @theme         static scales (radii, sizes, animations)
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* .dark sits on <html> next to :root, so the aliases below resolve to the dark values too */
+:root {
+  /* base palette: the values that change between light and dark */
+  --background: #ffffff; /* mirrored in viewport.themeColor (app/layout.tsx) */
+  --foreground: #16181d;
+  --foreground-secondary: #3a3f4b;
+  --muted: #f5f6f8;
+  --muted-foreground: #5b6170;
+  --popover: var(--background);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #e6e7eb;
+  --input: #d5d7dd;
+
+  /* shadcn names, aliased to the palette */
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  /* shadcn's "accent" is the hover surface, the brand colour is --brand */
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --ring: var(--brand-text);
+
+  --brand: #4f46e5;
+  --brand-foreground: #ffffff;
+  --brand-text: var(--brand);
+  --success: #e7f6ef;
+  --success-foreground: #0f6b4c;
+  --warning: #fff1e6;
+  --warning-foreground: #9a4a0b;
+  --tint-1: #eef0ff;
+  --tint-2: #e7f6ef;
+  --tint-3: #fff1e6;
+  --logo-tile: #16181d;
+  --logo-ink: #ffffff;
+  --logo-cursor: #818cf8;
+
+  /* responsive type sizes, switch at the sm breakpoint (640px) */
+  --size-display: 2rem;
+  --size-title: 1.875rem;
+
+  @variant sm {
+    --size-display: 2.75rem;
+    --size-title: 2.5rem;
+  }
+}
+
+.dark {
+  --background: #111317; /* mirrored in viewport.themeColor (app/layout.tsx) */
+  --foreground: #ecedf0;
+  --foreground-secondary: #c9ccd4;
+  --muted: #1b1e25;
+  --muted-foreground: #9ea3af;
+  --popover: var(--muted);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #262a33;
+  --input: #3a3f4b;
+
+  --brand-text: color-mix(in srgb, var(--brand) 45%, #ffffff);
+  --success: #12352a;
+  --success-foreground: #7ee2b8;
+  --warning: #3a2414;
+  --warning-foreground: #fdba74;
+  --tint-1: #23264a;
+  --tint-2: #16332a;
+  --tint-3: #3a2718;
+  --logo-tile: #ecedf0;
+  --logo-ink: #16181d;
+  --logo-cursor: var(--brand);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-space-grotesk);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-text: var(--brand-text);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-tint-1: var(--tint-1);
+  --color-tint-2: var(--tint-2);
+  --color-tint-3: var(--tint-3);
+  --color-logo-tile: var(--logo-tile);
+  --color-logo-ink: var(--logo-ink);
+  --color-logo-cursor: var(--logo-cursor);
+
+  --text-display: var(--size-display);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.045em;
+  --text-title: var(--size-title);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.02em;
+}
+
+@theme {
+  /* buttons 10px, cards 14px, composer 16px; pills use rounded-full */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1rem;
+
+  --text-score: 1.875rem;
+  --text-score--line-height: 1.1;
+  --text-section: 1.375rem;
+  --text-section--line-height: 1.25;
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.5;
+
+  --container-chat: 48.75rem;
+  --container-narrow: 40rem;
+  --spacing-touch: 2.75rem;
+
+  /* use with motion-safe: so reduced-motion users get a solid cursor / static dots */
+  --animate-blink: blink 1.06s steps(1) infinite;
+  --animate-dot-pulse: dot-pulse 0.9s steps(1) infinite;
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes dot-pulse {
+    0% {
+      opacity: 1;
+    }
+    33.33% {
+      opacity: 0.3;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  /* plain links and elements; shadcn primitives draw their own focus ring */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
